@@ -57,6 +57,39 @@ npm start       # Express serves the API + the built client on :3001
 
 Open **http://localhost:3001**.
 
+## Run it on your phone
+
+### Deploy to Render (recommended)
+
+The repo includes a `render.yaml` blueprint that provisions the web service
+**and** a managed Postgres database, wiring `DATABASE_URL` automatically.
+
+1. Push this repo to GitHub.
+2. Go to [render.com](https://render.com) → sign in with GitHub.
+3. **New → Blueprint** → pick this repo → **Apply**. Render builds and deploys
+   both the app and the database.
+4. Open the resulting URL on your phone and **Add to Home Screen** — it's a
+   PWA, so it installs with an icon and launches full-screen.
+
+### Same Wi-Fi (no deploy)
+
+Run `npm run build && npm start` on your computer, find its local IP, and open
+`http://<that-ip>:3001` on your phone (both on the same network).
+
+## Storage
+
+- **Local dev:** a JSON file at `data/db.json` — zero setup.
+- **Production:** set `DATABASE_URL` and the app uses **Postgres** instead
+  (tables are created automatically on startup). On Render this is wired up by
+  the blueprint.
+
+## PWA / installable app
+
+`client/public/` contains a web manifest, a service worker, and app icons
+(regenerate with `npm run icons`). Once hosted over HTTPS the app can be
+installed to the home screen on iOS and Android and works offline for the
+app shell.
+
 ## Project structure
 
 ```
@@ -64,7 +97,7 @@ calories-tracker/
 ├── server/
 │   ├── index.js       # Express app + REST API + static client in prod
 │   ├── calories.js    # BMR / maintenance / goal math (Mifflin-St Jeor)
-│   └── db.js          # JSON-file persistence (data/db.json)
+│   └── db.js          # storage: Postgres (DATABASE_URL) or JSON-file fallback
 ├── client/
 │   └── src/
 │       ├── App.jsx
