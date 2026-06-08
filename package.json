@@ -1,18 +1,31 @@
 {
-  "name": "express-project",
+  "name": "calories-tracker",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Daily calories tracking app — set a weight-loss goal, log food and exercise each day, and watch your calorie deficit and projected weight loss grow.",
+  "type": "module",
+  "main": "server/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/index.js",
+    "dev:server": "nodemon server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "setup": "npm install && npm --prefix client install"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "calories",
+    "weight-loss",
+    "tdee",
+    "bmr",
+    "health",
+    "tracker"
+  ],
+  "license": "MIT",
   "dependencies": {
     "express": "^4.21.2"
   },
   "devDependencies": {
+    "concurrently": "^9.1.2",
     "nodemon": "^3.1.9"
   }
 }
